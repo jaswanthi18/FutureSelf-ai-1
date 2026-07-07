@@ -12,6 +12,7 @@ import {
   ChevronRight,
   ChevronLeft,
   Zap,
+  Plus,
   Target,
   DollarSign,
   Clock,
@@ -277,7 +278,7 @@ export default function DecisionForm({ onSubmit }: DecisionFormProps) {
       </AnimatePresence>
 
       {/* Navigation buttons */}
-      <div className="flex items-center justify-between mt-10">
+      <div className="flex flex-wrap items-center justify-between mt-10 gap-4">
         <button
           onClick={() => setStep(Math.max(0, step - 1))}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
@@ -291,17 +292,38 @@ export default function DecisionForm({ onSubmit }: DecisionFormProps) {
         </button>
 
         {step < steps.length - 1 ? (
-          <GradientButton
-            onClick={() => setStep(step + 1)}
-            variant={canProceed() ? 'primary' : 'secondary'}
-          >
-            Continue
-            <ChevronRight className="w-4 h-4" />
-          </GradientButton>
+          <div className="flex flex-wrap items-center gap-3">
+            <GradientButton
+              onClick={() => setStep(step + 1)}
+              variant={canProceed() ? 'primary' : 'secondary'}
+              className="flex-col items-start gap-1"
+            >
+              <span className="inline-flex items-center gap-2">
+                Continue
+                <ChevronRight className="w-4 h-4" />
+              </span>
+              <span className="text-xs text-white/80">Complete this step to preview your future</span>
+            </GradientButton>
+
+            <GradientButton
+              onClick={() => setStep(step + 1)}
+              variant="outline"
+              className="flex-col items-start gap-1"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Plus className="w-4 h-4" />
+                Add On
+              </span>
+              <span className="text-xs text-white/80">Add more inputs before simulation</span>
+            </GradientButton>
+          </div>
         ) : (
-          <GradientButton onClick={handleSubmit}>
-            <Zap className="w-4 h-4" />
-            Simulate My Future
+          <GradientButton onClick={handleSubmit} className="flex-col items-start gap-1">
+            <span className="inline-flex items-center gap-2">
+              <Zap className="w-4 h-4" />
+              Simulate My Future
+            </span>
+            <span className="text-xs text-white/80">Run the full AI forecast</span>
           </GradientButton>
         )}
       </div>

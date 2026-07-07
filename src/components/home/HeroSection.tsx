@@ -50,11 +50,14 @@ export default function HeroSection() {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap gap-4 mb-12">
-              <GradientButton href="/simulator" size="lg">
-                <Zap className="w-5 h-5" />
-                Simulate My Future
+              <GradientButton href="/simulator" size="lg" className="flex-col items-start gap-1">
+                <span className="inline-flex items-center gap-2">
+                  <Zap className="w-5 h-5" />
+                  Simulate My Future
+                </span>
+                <span className="text-sm text-white/80">Explore AI Journeys inside the simulator</span>
               </GradientButton>
-              <GradientButton href="/agents" variant="secondary" size="lg">
+              <GradientButton href="/agents" variant="outline" size="lg">
                 <Brain className="w-5 h-5" />
                 Meet the AI Agents
               </GradientButton>
